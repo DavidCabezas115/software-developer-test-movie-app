@@ -64,3 +64,69 @@ When delivering the solution, please keep in mind the following practices:
 * You MUST create a new branch named `feature/{first-name}-{last-name}-task-list`.
 * You MUST assign a pull request from your new branch to the original project.
 * The solution must be written in English.
+
+## ER Diagram
+```bash
+erDiagram
+    CINEMA ||--|{ PROJECTION_ROOM : has
+    PROJECTION_ROOM ||--|{ SEAT : has
+    PROJECTION_ROOM ||--o{ SCREENING : contain
+    MOVIE ||--|{ SCREENING : shows
+    USER ||--o{ BOOKING : makes
+    SCREENING ||--|{ BOOKING : "is in"
+    BOOKING ||--|{ BOOKING_SEAT : reserves
+    SEAT ||--o{ BOOKING_SEAT : reserved_in
+
+    CINEMA {
+        int id pk
+        string name
+        string address
+    }
+
+    PROJECTION_ROOM {
+        int id pk
+        string name
+        int capacity
+        string status
+    }
+
+    SEAT {
+        int id pk
+        int row
+        int number
+    }
+
+    SCREENING {
+        int id pk
+        string name
+        date date
+        string hour
+    }
+
+    MOVIE {
+        int id pk
+        string name
+        string description
+        int duration
+    }
+
+    USER {
+        string dni pk
+        string fullName
+        string address
+        string phoneNumber
+        string email
+        string password
+    }
+
+    BOOKING {
+        int id pk
+        string status
+    }
+
+    BOOKING_SEAT {
+        int booking_id "pk - fk"
+        int seat_id "pk - fk"
+        string status
+    }
+```
