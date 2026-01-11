@@ -130,3 +130,27 @@ erDiagram
         string status
     }
 ```
+## Class Desing
+```bash
+    class MovieManager
+    addMovie(movie: Movie): Creates a new movie. It should validate basic fields (name is not null, valid duration).
+    updateMovie(movie: Movie): Updates the information of an existing movie.
+    deleteMovie(movie: Movie): Deletes an existing movie.
+
+    class ScreeningScheduler
+    createScreening(movieId: int, roomId: int, date: Date, time: string): Creates a new screening for a movie in a Projection Room.
+
+    class SearchService
+    searchByTitle(title: string): Search movies by title coincidence to help the user find a movie.
+    filterByDate(date: Date): Filter the available screenings for a specific day.
+
+    class BookingSystem
+    getAvailableSeats(screeningId: int): Returns available seats for a screening.
+    createBooking(userId: int, screeningId: int, seatsId: int[]): Registers a booking for a user in a specific screening with their chosen seats.
+    cancelBooking(bookingId: int): Changes the state of the booking to CANCELLED and frees the associated seats.
+
+    class UserManager
+    register(user: User): Registers a new user. It should validate email as unique and save a hashed password.
+    login(email: string, password: string): It authenticates the user and returns a token. 
+    getUserBooking(userId: int): Returns the booking history and allows them to manage their bookings.
+```
