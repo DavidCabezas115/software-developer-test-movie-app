@@ -154,3 +154,64 @@ erDiagram
     login(email: string, password: string): It authenticates the user and returns a token. 
     getUserBooking(userId: int): Returns the booking history and allows them to manage their bookings.
 ```
+
+## Sequence Diagram - Case: Reservation of a movie screening
+
+```bash
+sequenceDiagram
+    actor User
+    participant System
+    participant SearchService
+    participant BookingSystem
+
+    User->>System: 1 : loginButton
+    activate System
+    System->>System: 2 : showLoginForm
+    User->>System: 3 : login(email, password)
+    System->>System: 4 : checkData
+    System-->>User: 5 : token
+    deactivate System
+
+    User->>SearchService: 6 : searchByTitle(title)
+    activate SearchService
+    SearchService-->>User: 7 : AvailableMovies
+    deactivate SearchService
+
+    User->>SearchService: 8 : filterByDate(date)
+    activate SearchService
+    SearchService-->>User: 9 : AvailableScreenings
+    deactivate SearchService
+
+    User->>BookingSystem: 10 : getAvailableSeats(screeningId)
+    activate BookingSystem
+    BookingSystem->>BookingSystem: 11 : checkAvailability
+    BookingSystem-->>User: 12 : availableSeats
+    deactivate BookingSystem
+
+    User->>BookingSystem: 13 : createBooking(userId, screeningId, seatsId)
+    activate BookingSystem
+    BookingSystem-->>User: 14 : booking
+    deactivate BookingSystem
+```
+
+## Case: Cancel a reservation
+```bash
+sequenceDiagram
+    actor User
+    participant UserManager
+    participant BookingSystem
+
+    User->>UserManager: 15 : getUserBooking(userId)
+    activate UserManager
+    UserManager-->>User: 16 : bookingHistory
+    deactivate UserManager
+
+    User->>BookingSystem: 17 : cancelBooking(bookingId)
+    activate BookingSystem
+    BookingSystem->>BookingSystem: 18 : updateState(CANCELLED)
+    BookingSystem->>BookingSystem: 19 : freeSeats(seatsId)
+    BookingSystem-->>User: 20 : confirmationMessage
+    deactivate BookingSystem
+
+```
+
