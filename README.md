@@ -215,3 +215,29 @@ sequenceDiagram
 
 ```
 
+## State Diagrama
+```bash
+flowchart TD
+  start -->|search screenings| Available
+  Available -->|Is there available seats?| D1
+  D1 -->|yes| SelectSeats
+  D1 -->|no| SoldOut
+  SelectSeats -->|reserve the seats| Reserved
+  Reserved -->|User decided to cancel?| D2
+  D2 -->|Yes| Cancelled
+  D2 -->|No| End
+  SoldOut --> End
+  
+  start(( ))
+  Available([Available])
+  D1{ }
+  SelectSeats([SelectSeats])
+  SoldOut([SoldOut])
+  Reserved([Reserved])
+  D2{ }
+  Cancelled([Cancelled])
+  End((( )))
+
+
+```
+
