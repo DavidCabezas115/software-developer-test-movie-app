@@ -215,7 +215,7 @@ sequenceDiagram
 
 ```
 
-## State Diagrama
+## State Diagram
 ```bash
 flowchart TD
   start -->|search screenings| Available
